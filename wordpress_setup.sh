@@ -1,5 +1,15 @@
 #!/bin/bash
 
+
+# Add second SSH key
+sudo mkdir -p /home/ubuntu/.ssh
+
+echo "${second_ssh_key}" | sudo tee -a /home/ubuntu/.ssh/authorized_keys
+
+sudo chown -R ubuntu:ubuntu /home/ubuntu/.ssh
+sudo chmod 700 /home/ubuntu/.ssh
+sudo chmod 600 /home/ubuntu/.ssh/authorized_keys
+
 # Update and install dependencies
 sudo apt update && sudo apt upgrade -y
 sudo apt install -y apache2 unzip php8.3 php8.3-cli php8.3-common php8.3-mysql php8.3-xml php8.3-gd php8.3-curl php8.3-mbstring php8.3-zip libapache2-mod-php8.3 mariadb-client

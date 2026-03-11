@@ -17,5 +17,5 @@ database_pass = "your-db-password"
 admin_user = "admin"
 admin_pass = "your-admin-password"
 
-ssh_public_key_name = "your-public-key-name"
-ssh_public_key = "ssh-rsa YOUR_PUBLIC_KEY"
+ssh_public_key_1 = "ssh-rsa YOUR_PUBLIC_KEY_1"
+ssh_public_key_1 = "ssh-rsa YOUR_PUBLIC_KEY_2"

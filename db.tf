@@ -1,5 +1,3 @@
-
-
 resource "aws_db_parameter_group" "wordpress_mariadb_params" {
   name   = "wordpress-mariadb-params"
   family = "mariadb11.8"
@@ -9,7 +7,6 @@ resource "aws_db_parameter_group" "wordpress_mariadb_params" {
     value = "0"
   }
 }
-
 
 resource "aws_db_instance" "wordpress_db" {
   identifier = "wordpress-db"

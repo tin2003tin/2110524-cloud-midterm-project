@@ -1,6 +1,7 @@
 resource "aws_s3_bucket" "wordpress_media" {
   bucket = var.bucket_name
-
+  force_destroy = true
+  
   tags = {
     Name = "S3 Bucket"
   }
@@ -33,12 +34,34 @@ resource "aws_s3_bucket_policy" "wordpress_public_policy" {
 
   policy = jsonencode({
     Version = "2012-10-17"
-    Statement = [{
-      Effect = "Allow"
-      Principal = "*"
-      Action = ["s3:GetObject"]
-      Resource = "${aws_s3_bucket.wordpress_media.arn}/*"
-    }]
+    Statement = [
+
+      {
+        Sid = "PublicRead"
+        Effect = "Allow"
+        Principal = "*"
+        Action = ["s3:GetObject"]
+        Resource = "${aws_s3_bucket.wordpress_media.arn}/*"
+      },
+
+      {
+        Sid = "WordPressS3Access"
+        Effect = "Allow"
+        Principal = {
+          AWS = aws_iam_user.wordpress_s3_user.arn
+        }
+        Action = [
+          "s3:PutObject",
+          "s3:GetObject",
+          "s3:DeleteObject",
+          "s3:ListBucket"
+        ]
+        Resource = [
+          "${aws_s3_bucket.wordpress_media.arn}",
+          "${aws_s3_bucket.wordpress_media.arn}/*"
+        ]
+      }
+
+    ]
   })
 }
-

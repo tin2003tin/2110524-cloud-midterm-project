@@ -61,13 +61,12 @@ variable "admin_pass" {
   sensitive   = true
 }
 
-variable "ssh_public_key_name" {
-  description = "SSH public key Name"
+variable "ssh_public_key_1" {
+  description = "SSH public key"
   type        = string
 }
 
-
-variable "ssh_public_key" {
+variable "ssh_public_key_2" {
   description = "SSH public key"
   type        = string
 }

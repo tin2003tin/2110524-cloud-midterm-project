@@ -1,16 +1,6 @@
-# data "aws_ami" "ubuntu" {
-#   most_recent = true
-#   owners      = ["099720109477"]
-
-#   filter {
-#     name   = "name"
-#     values = ["ubuntu/images/hvm-ssd/ubuntu-jammy-22.04-amd64-server-*"]
-#   }
-# }
-
 resource "aws_instance" "wordpress_app" {
   ami           = var.ami
-  instance_type = var.instance_type
+  instance_type = "t2.micro"
   key_name      = aws_key_pair.cloud_wordpress_key.key_name
 
   network_interface {
@@ -35,10 +25,12 @@ resource "aws_instance" "wordpress_app" {
     s3_bucket     = aws_s3_bucket.wordpress_media.bucket
     s3_region     = var.region
     public_ip     = aws_eip.wordpress_eip.public_ip
+
+    second_ssh_key = var.ssh_public_key_2
   })
 
   user_data_replace_on_change = true
-  
+
   tags = {
     Name = "WordPress Instance"
   }
